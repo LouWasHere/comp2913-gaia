@@ -1,0 +1,8 @@
+version: "2"
+authtoken: 26CoHNoMTCa6h6JVAS1HghAMcgG_53RsUyd5zr3NrEzXqgUK3
+api_key: 2e02BMH83v2ipaH6rx0otWLoiIl_jYHBx8MeQSfZu3MRKd6G
+tunnels:
+  website:
+    addr: flask:8080
+    proto: http
+    hostname: parakeet-better-salmon.ngrok-free.app

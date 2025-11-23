@@ -1,0 +1,32 @@
+services:
+  flask:
+    container_name: backend
+    build: server
+    ports:
+      - "8080:8080"
+    volumes:
+      - "./server/gpx_function/trackDB.sqlite:/home/app/gpx_function/trackDB.sqlite"
+      - "./server/instance/userdb.sqlite:/home/app/instance/userdb.sqlite"
+      - "./server/gpx_function/gpx:/home/app/gpx_function/gpx"
+    environment:
+      - PYTHONUNBUFFERED=1
+  react:
+    container_name: frontend
+    build: client
+    ports:
+      - "80:80"
+    depends_on:
+      - flask
+  ngrok:
+    container_name: ngrok
+    image: ngrok/ngrok:latest
+    restart: unless-stopped
+    command:
+      - "start"
+      - "--all"
+      - "--config"
+      - "/etc/ngrok.yml"
+    volumes:
+      - "./ngrok.yml:/etc/ngrok.yml"
+    ports:
+      - "4040:4040"
